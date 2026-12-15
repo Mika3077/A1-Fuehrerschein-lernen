@@ -48,6 +48,23 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
 ul.learn{padding-left:20px;margin:8px 0}.learn li{margin-bottom:8px}
 .pill{display:inline-block;background:var(--gelb);color:#3b2a00;font-weight:800;border-radius:12px;padding:2px 10px;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--blau:#2F7DE1;--bg:#0E1A2B;--tx:#E6EDF7;--grau:#8DA0BA;--card:#16263C;--line:#27395A}
+body{background:var(--bg);color:var(--tx)}
+header{background:#14396B}
+.nb,.card,.opt{background:var(--card);color:var(--tx)}
+.nb,.card{border-bottom-color:var(--line)}.nb.done{border-bottom-color:var(--gruen)}
+.opt{border-color:var(--line)}.opt.on{border-color:var(--blau);background:#18365F}.opt.ok{background:#12372A}.opt.bad{background:#42201F}
+.fb.ok{background:#12372A;color:#9BE3B8}.fb.bad{background:#42201F;color:#FFB4AE}
+.prog{background:var(--line)}.btn[disabled]{background:#2A3C57;border-bottom-color:#1D2C43;color:#6F819B}
+.sec{position:relative;text-align:center;margin:6px 16px 22px;background:#14396B;border:2px solid var(--blau);color:#fff;font-weight:800;border-radius:14px;padding:8px}.sec.off{opacity:.5}
+.road:before{background-color:#222d3d}
+.mas{display:flex;align-items:center;gap:10px;margin:0 0 14px}.mas svg{width:84px;flex:none}.mas.yay svg{animation:pop .45s}.mas.oops svg{animation:shake .4s}
+.bub{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:17px;font-weight:700}
+.bub:before{content:"";position:absolute;left:-9px;top:28px;border:8px solid transparent;border-left:0;border-right-color:var(--line)}
+.two{display:flex;gap:10px}.two>*{flex:1}.tf{justify-content:center;text-align:center;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:6px;cursor:pointer}.tile .sign{width:100%;height:auto;margin:0}
+.tile.ok{border-color:var(--gruen);background:#12372A}.tile.bad{border-color:var(--rot);background:#42201F}
 </style></head><body><div id="app"></div>
 <script>
 const SG={
@@ -59,86 +76,120 @@ const SG={
 "274":'<svg class="sign" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#D8352A"/><circle cx="50" cy="50" r="33" fill="#fff"/><text x="50" y="62" font-size="34" font-weight="800" text-anchor="middle" font-family="Arial">30</text></svg>',
 "101":'<svg class="sign" viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#D8352A" stroke-width="9" stroke-linejoin="round"/><rect x="46" y="34" width="8" height="30" fill="#111"/><rect x="46" y="70" width="8" height="8" fill="#111"/></svg>'};
 
-/* t=Frage, a=Antworten, c=richtige Antworten (Index), w=Fehlerpunkte (2-5), s=Zeichen, e=Erklärung */
-const CH=[
-{id:"basis",ic:"🪪",n:"Führerschein A1",d:"Regeln, Alter, Prüfung",learn:[
-"Klasse A1: Kraftrad bis 125 cm³, bis 11 kW und höchstens 0,1 kW pro kg Leermasse.",
-"Mindestalter für A1 ist 16 Jahre.",
-"Theorieprüfung beim Ersterwerb: 30 Fragen. Mehr als 10 Fehlerpunkte = durchgefallen. Zwei Fragen mit 5 Fehlerpunkten falsch = ebenfalls durchgefallen.",
-"Fahranfänger in der Probezeit und alle unter 21 Jahren: 0,0 Promille."],qs:[
-{t:"Welche Merkmale muss ein Kraftrad der Klasse A1 erfüllen?",a:["Hubraum bis 125 cm³","Motorleistung bis 11 kW","Leistung zu Leermasse höchstens 0,1 kW/kg","Hubraum bis 250 cm³"],c:[0,1,2],w:4,e:"A1 heißt: bis 125 cm³, bis 11 kW und höchstens 0,1 kW/kg."},
-{t:"Ab welchem Alter dürfen Sie die Klasse A1 erwerben?",a:["Ab 14 Jahren","Ab 16 Jahren","Ab 18 Jahren"],c:[1],w:2,e:"Die Klasse A1 gibt es ab 16 Jahren."},
-{t:"Wann ist die Theorieprüfung (Ersterwerb) nicht bestanden?",a:["Bei mehr als 10 Fehlerpunkten","Wenn zwei Fragen mit je 5 Fehlerpunkten falsch sind","Schon bei einer einzigen falschen Frage"],c:[0,1],w:3,e:"Erlaubt sind höchstens 10 Fehlerpunkte, und nicht zwei 5-Punkte-Fragen falsch."},
-{t:"Wie viele Fragen hat die Theorieprüfung beim Ersterwerb der Klasse A1?",a:["20 Fragen","30 Fragen","50 Fragen"],c:[1],w:2,e:"Beim Ersterwerb sind es 30 Fragen."},
-{t:"Für wen gilt ein absolutes Alkoholverbot (0,0 Promille)?",a:["Fahranfänger in der Probezeit","Alle Fahrer unter 21 Jahren","Nur Berufskraftfahrer"],c:[0,1],w:4,e:"In der Probezeit und unter 21 Jahren gilt 0,0 Promille."}]},
-{id:"vorfahrt",ic:"🚦",n:"Vorfahrt & Abstand",d:"Wer darf zuerst fahren?",learn:[
-"Ohne Schilder und Ampeln gilt an Kreuzungen und Einmündungen: rechts vor links.",
-"Sicherheitsabstand: mindestens der halbe Tachowert in Metern (bei 100 km/h also 50 m).",
-"Anhalteweg = Reaktionsweg + Bremsweg. Reaktionsweg: (km/h ÷ 10) × 3. Bremsweg: (km/h ÷ 10)².",
-"Motorräder fahren auch tagsüber mit Abblendlicht."],qs:[
-{t:"Sie nähern sich einer Kreuzung ohne Schilder und ohne Ampel. Wer hat Vorfahrt?",a:["Wer von rechts kommt","Wer von links kommt","Wer schneller fährt"],c:[0],w:5,e:"Rechts vor links gilt, wenn nichts anderes geregelt ist."},
-{t:"Wie groß muss Ihr Abstand zum Vordermann bei 100 km/h mindestens sein?",a:["Etwa 20 m","Mindestens 50 m","Mindestens 150 m"],c:[1],w:3,e:"Faustregel: halber Tachowert in Metern, also 50 m."},
-{t:"Wie lang ist bei 50 km/h der Anhalteweg ungefähr? (Reaktionsweg 15 m, Bremsweg 25 m)",a:["Etwa 25 m","Etwa 40 m","Etwa 15 m"],c:[1],w:3,e:"15 m + 25 m = 40 m."},
-{t:"Wie fahren Sie mit einem Motorrad am Tag?",a:["Mit Abblendlicht","Ganz ohne Licht, wenn es hell ist","Nur mit Standlicht"],c:[0],w:2,e:"Krafträder fahren auch tagsüber mit Abblendlicht."}]},
-{id:"schilder",ic:"🛑",n:"Verkehrszeichen",d:"Schilder erkennen",learn:[
-"Dreieck mit Spitze nach unten: Vorfahrt gewähren.",
-"Achteck „STOP“: anhalten und Vorfahrt gewähren.",
-"Gelbe Raute: Vorfahrtstraße.",
-"Roter Kreis mit weißem Balken: Verbot der Einfahrt.",
-"Blauer Kreis mit rotem Kreuz: absolutes Halteverbot.",
-"Roter Ring mit Zahl: zulässige Höchstgeschwindigkeit."],qs:[
-{t:"Was bedeutet dieses Zeichen?",s:"205",a:["Sie müssen die Vorfahrt gewähren","Sie haben Vorfahrt","Sie müssen in jedem Fall anhalten"],c:[0],w:5,e:"Vorfahrt gewähren. Anhalten müssen Sie nur, wenn es nötig ist."},
-{t:"Was gilt an diesem Zeichen?",s:"206",a:["Anhalten an der Haltelinie, sonst dort, wo Sie einsehen können","Vorfahrt gewähren","Weiterfahren, wenn niemand kommt, ohne anzuhalten"],c:[0,1],w:5,e:"Bei STOP müssen Sie immer anhalten und die Vorfahrt gewähren."},
-{t:"Was bedeutet dieses Zeichen?",s:"306",a:["Sie fahren auf einer Vorfahrtstraße","Sie müssen Vorfahrt gewähren","Überholverbot"],c:[0],w:4,e:"Die gelbe Raute zeigt eine Vorfahrtstraße."},
-{t:"Was bedeutet dieses Zeichen?",s:"267",a:["Verbot der Einfahrt","Haltverbot","Ende aller Verbote"],c:[0],w:3,e:"Der rote Kreis mit weißem Balken verbietet die Einfahrt."},
-{t:"Was bedeutet dieses Zeichen?",s:"283",a:["Absolutes Halteverbot","Parkplatz","Verbot der Einfahrt"],c:[0],w:3,e:"Blauer Kreis mit rotem Kreuz: Sie dürfen hier nicht halten."},
-{t:"Was bedeutet dieses Zeichen?",s:"274",a:["Sie dürfen höchstens 30 km/h fahren","Sie müssen mindestens 30 km/h fahren","Ende einer Geschwindigkeitsbegrenzung"],c:[0],w:3,e:"Zulässige Höchstgeschwindigkeit 30 km/h."},
-{t:"Was bedeutet dieses Zeichen?",s:"101",a:["Allgemeine Gefahrstelle","Vorfahrt gewähren","Baustelle"],c:[0],w:3,e:"Das Gefahrzeichen warnt vor einer Gefahrstelle."}]},
-{id:"moped",ic:"🏍️",n:"Motorrad fahren",d:"Bremsen, Kurven, Ausrüstung",learn:[
-"Beide Bremsen gleichzeitig benutzen. Die Vorderradbremse bringt den größten Teil der Bremswirkung.",
-"Vor der Kurve bremsen, in der Kurve nicht stark bremsen. Blick zum Kurvenausgang.",
-"Vor Fahrstreifenwechsel und Abbiegen: Schulterblick.",
-"Schutzhelm ist Pflicht. Dazu Handschuhe, Jacke mit Protektoren und feste Schuhe.",
-"Mit Beifahrer oder Gepäck: Reifendruck und Federung laut Betriebsanleitung anpassen."],qs:[
-{t:"Wie bremsen Sie ein Motorrad richtig?",a:["Vorder- und Hinterradbremse gleichzeitig","Nur die Hinterradbremse","Die Vorderradbremse bringt den größten Teil der Bremswirkung"],c:[0,2],w:4,e:"Beide Bremsen nutzen, vorne mehr Bremskraft."},
-{t:"Wie verhalten Sie sich vor und in einer Kurve?",a:["Vor der Kurve abbremsen","In der Kurve stark bremsen","Blick zum Kurvenausgang richten"],c:[0,2],w:4,e:"Geschwindigkeit vor der Kurve anpassen, in der Kurve nicht stark bremsen."},
-{t:"Wann ist der Schulterblick besonders wichtig?",a:["Vor einem Fahrstreifenwechsel","Vor dem Abbiegen","Nur beim Parken"],c:[0,1],w:3,e:"Der Schulterblick zeigt den toten Winkel."},
-{t:"Wer muss beim Motorradfahren einen Schutzhelm tragen?",a:["Nur der Fahrer","Fahrer und Beifahrer","Nur Anfänger"],c:[1],w:3,e:"Fahrer und Beifahrer müssen einen Schutzhelm tragen."},
-{t:"Was beachten Sie, wenn Sie mit Beifahrer und Gepäck fahren?",a:["Reifendruck laut Betriebsanleitung anpassen","Federung anpassen","Alles egal, nichts ändert sich"],c:[0,1],w:3,e:"Zusatzgewicht verändert das Fahrverhalten."}]}];
-const ALL=CH.flatMap(c=>c.qs.map(q=>({...q,ch:c.n})));
+const K=(i,h,t)=>({i,h,t}),G=(s,h,t)=>({s,h,t}),P=(t,a,e,s)=>({t,a,e,s}),X=(t,a,c,w,e,s)=>({t,a,c,w,e,s});
+/* Karten = Lernen, P = leichte Übung (erste Antwort ist richtig), X = Prüfungsfrage der Mini-Prüfung */
+const SEK=[
+{id:"g",n:"Grundlagen",L:[
+{i:"🏍️",n:"Dein A1-Motorrad",cards:[K("🏍️","Was ist A1?","Mit Klasse A1 fährst du Leichtkrafträder bis 125 cm³ Hubraum."),K("⚡","Nicht zu stark","Höchstens 11 kW Leistung."),K("⚖️","Leistung zu Gewicht","Höchstens 0,1 kW pro Kilogramm Leermasse. Wiegt dein Motorrad 110 kg, sind also 11 kW erlaubt.")],
+ p:[P("Wie viel Hubraum darf ein Motorrad der Klasse A1 höchstens haben?",["125 cm³","250 cm³","50 cm³"],"Bis 125 cm³."),P("Wie viel Leistung darf es höchstens haben?",["11 kW","20 kW","35 kW"],"Höchstens 11 kW.")]},
+{i:"🚫",n:"Alkohol und Co.",cards:[K("🍺","Fahranfänger: 0,0","In der Probezeit und unter 21 Jahren gilt: kein Alkohol vor der Fahrt."),K("⏱️","Nur Zeit hilft","Kaffee, kalte Dusche oder frische Luft bauen Alkohol nicht ab. Der Körper braucht Zeit."),K("💊","Medikamente","Manche machen müde oder langsam. Lies den Beipackzettel. Nach Drogen darfst du nicht fahren.")],
+ p:[P("Wie viel Alkohol darf ein Fahranfänger in der Probezeit vor der Fahrt trinken?",["Keinen","Ein kleines Bier","Ein Glas Wein"],"0,0 Promille gilt in der Probezeit."),P("Was baut Alkohol im Blut ab?",["Nur Zeit","Starker Kaffee","Eine kalte Dusche"],"Nur Zeit hilft wirklich.")]}],
+qs:[X("Welche Merkmale muss ein Kraftrad der Klasse A1 erfüllen?",["Hubraum bis 125 cm³","Motorleistung bis 11 kW","Leistung zu Leermasse höchstens 0,1 kW/kg","Hubraum bis 250 cm³"],[0,1,2],4,"A1 heißt: bis 125 cm³, bis 11 kW und höchstens 0,1 kW/kg."),
+X("Für wen gilt ein absolutes Alkoholverbot (0,0 Promille)?",["Fahranfänger in der Probezeit","Alle Fahrer unter 21 Jahren","Nur Berufskraftfahrer"],[0,1],4,"In der Probezeit und unter 21 Jahren gilt 0,0 Promille."),
+X("Was tun Sie, wenn Sie ein Medikament nehmen müssen und fahren wollen?",["Im Beipackzettel nachlesen, ob die Fahrtüchtigkeit leidet","Einfach fahren, Medikamente sind immer erlaubt","Mehr nehmen, damit es schneller wirkt"],[0],3,"Manche Medikamente beeinträchtigen die Fahrtüchtigkeit.")]},
+{id:"v",n:"Vorfahrt und Abstand",L:[
+{i:"➡️",n:"Rechts vor links",cards:[K("➡️","Rechts vor links","Ohne Schilder und Ampeln hat Vorfahrt, wer von rechts kommt."),K("👀","Bleib bremsbereit","Auch mit Vorfahrt: Vorfahrt kann man nicht erzwingen. Achte auf andere.")],
+ p:[P("Kreuzung ohne Schilder: Wer darf zuerst fahren?",["Wer von rechts kommt","Wer von links kommt","Wer lauter hupt"],"Rechts vor links.")]},
+{i:"📏",n:"Abstand und Bremsweg",cards:[K("📏","Halber Tacho","Halte mindestens so viele Meter Abstand, wie der halbe Tacho anzeigt. Bei 100 km/h sind das 50 m."),K("🧠","Reaktionsweg","Bis du reagierst, rollst du schon. Rechnung: (km/h ÷ 10) × 3. Bei 50 km/h: 5 × 3 = 15 m."),K("🛑","Bremsweg","(km/h ÷ 10) × (km/h ÷ 10). Bei 50 km/h: 5 × 5 = 25 m."),K("➕","Anhalteweg","Reaktionsweg plus Bremsweg. Bei 50 km/h: 15 + 25 = 40 m.")],
+ p:[P("Bei 50 km/h ist der Reaktionsweg ungefähr...",["15 m","25 m","40 m"],"(50 ÷ 10) × 3 = 15 m."),P("Welchen Abstand hältst du bei 80 km/h mindestens?",["40 m","20 m","80 m"],"Halber Tacho: 40 m.")]},
+{i:"💡",n:"Licht und Sicht",cards:[K("💡","Licht an","Motorräder fahren auch tagsüber mit Abblendlicht."),K("🦺","Gesehen werden","Helle Kleidung oder eine Warnweste machen dich besser sichtbar.")],
+ p:[P("Wie fährt ein Motorrad tagsüber?",["Mit Abblendlicht","Ohne Licht","Nur mit Standlicht"],"Krafträder fahren immer mit Abblendlicht.")]}],
+qs:[X("Sie nähern sich einer Kreuzung ohne Schilder und ohne Ampel. Wer hat Vorfahrt?",["Wer von rechts kommt","Wer von links kommt","Wer schneller fährt"],[0],5,"Rechts vor links gilt, wenn nichts anderes geregelt ist."),
+X("Wie groß muss Ihr Abstand zum Vordermann bei 100 km/h mindestens sein?",["Etwa 20 m","Mindestens 50 m","Mindestens 150 m"],[1],3,"Faustregel: halber Tachowert in Metern, also 50 m."),
+X("Wie lang ist bei 50 km/h der Anhalteweg ungefähr? (Reaktionsweg 15 m, Bremsweg 25 m)",["Etwa 25 m","Etwa 40 m","Etwa 15 m"],[1],3,"15 m + 25 m = 40 m."),
+X("Wie fahren Sie mit einem Motorrad am Tag?",["Mit Abblendlicht","Ganz ohne Licht, wenn es hell ist","Nur mit Standlicht"],[0],2,"Krafträder fahren auch tagsüber mit Abblendlicht.")]},
+{id:"z",n:"Verkehrszeichen",L:[
+{i:"🔻",n:"Vorfahrtszeichen",cards:[G("205","Vorfahrt gewähren","Dreieck mit Spitze nach unten. Du wartest, wenn Verkehr mit Vorfahrt kommt."),G("206","Stop","Achteck: Du hältst immer an, an der Haltelinie. Fehlt sie, dort, wo du die Straße einsehen kannst."),G("306","Vorfahrtstraße","Gelbe Raute: Du fährst auf einer Vorfahrtstraße.")],
+ p:[P("Was bedeutet dieses Zeichen?",["Vorfahrt gewähren","Du hast Vorfahrt","Parken erlaubt"],"Spitze nach unten heißt: Vorfahrt gewähren.","205"),P("Was bedeutet dieses Zeichen?",["Stop: anhalten","Gefahrstelle","Vorfahrtstraße"],"Das Achteck heißt Stop.","206")]},
+{i:"⛔",n:"Verbote",cards:[G("267","Verbot der Einfahrt","Roter Kreis mit weißem Balken: Hier darfst du nicht einfahren."),G("283","Absolutes Halteverbot","Blau mit rotem Kreuz: Du darfst hier nicht halten."),G("274","Höchstgeschwindigkeit","Roter Ring mit Zahl: Nicht schneller als diese Zahl in km/h.")],
+ p:[P("Was bedeutet dieses Zeichen?",["Verbot der Einfahrt","Parkplatz","Vorfahrtstraße"],"Weißer Balken im roten Kreis.","267"),P("Was bedeutet dieses Zeichen?",["Höchstens 30 km/h","Mindestens 30 km/h","Noch 30 m"],"Roter Ring mit Zahl: Höchstgeschwindigkeit.","274")]},
+{i:"⚠️",n:"Gefahrzeichen",cards:[G("101","Gefahrstelle","Gefahrzeichen sind Dreiecke mit Spitze nach oben und rotem Rand. Dieses warnt vor einer allgemeinen Gefahrstelle."),K("🐢","Was tun?","Wird langsamer und sei bremsbereit, wenn du ein Gefahrzeichen siehst.")],
+ p:[P("Was bedeutet dieses Zeichen?",["Allgemeine Gefahrstelle","Vorfahrt gewähren","Stop"],"Spitze nach oben mit rotem Rand warnt vor Gefahr.","101")]}],
+qs:[X("Was bedeutet dieses Zeichen?",["Sie müssen die Vorfahrt gewähren","Sie haben Vorfahrt","Sie müssen in jedem Fall anhalten"],[0],5,"Vorfahrt gewähren. Anhalten müssen Sie nur, wenn es nötig ist.","205"),
+X("Was gilt an diesem Zeichen?",["Anhalten an der Haltelinie, sonst dort, wo Sie einsehen können","Vorfahrt gewähren","Weiterfahren, wenn niemand kommt, ohne anzuhalten"],[0,1],5,"Bei Stop müssen Sie immer anhalten und die Vorfahrt gewähren.","206"),
+X("Was bedeutet dieses Zeichen?",["Sie fahren auf einer Vorfahrtstraße","Sie müssen Vorfahrt gewähren","Überholverbot"],[0],4,"Die gelbe Raute zeigt eine Vorfahrtstraße.","306"),
+X("Was bedeutet dieses Zeichen?",["Verbot der Einfahrt","Haltverbot","Ende aller Verbote"],[0],3,"Der rote Kreis mit weißem Balken verbietet die Einfahrt.","267"),
+X("Was bedeutet dieses Zeichen?",["Absolutes Halteverbot","Parkplatz","Verbot der Einfahrt"],[0],3,"Blauer Kreis mit rotem Kreuz: Sie dürfen hier nicht halten.","283"),
+X("Was bedeutet dieses Zeichen?",["Sie dürfen höchstens 30 km/h fahren","Sie müssen mindestens 30 km/h fahren","Ende einer Geschwindigkeitsbegrenzung"],[0],3,"Zulässige Höchstgeschwindigkeit 30 km/h.","274"),
+X("Was bedeutet dieses Zeichen?",["Allgemeine Gefahrstelle","Vorfahrt gewähren","Baustelle"],[0],3,"Das Gefahrzeichen warnt vor einer Gefahrstelle.","101")]},
+{id:"m",n:"Motorrad fahren",L:[
+{i:"🛑",n:"Richtig bremsen",cards:[K("🖐️","Beide Bremsen","Benutze Vorder- und Hinterradbremse gleichzeitig."),K("🥇","Vorne bremst am meisten","Die Vorderradbremse bringt den größten Teil der Bremswirkung."),K("🎚️","Sanft aufbauen","Bremse nicht ruckartig, sondern baue den Druck gleichmäßig auf.")],
+ p:[P("Welche Bremse bringt den größten Teil der Bremswirkung?",["Die Vorderradbremse","Die Hinterradbremse","Beide gleich viel"],"Vorne wirkt am stärksten.")]},
+{i:"🌀",n:"Kurven und Blick",cards:[K("👁️","Blick zum Ausgang","Schau dorthin, wo du hinfahren willst: zum Kurvenausgang."),K("🐢","Vor der Kurve langsamer","Pass die Geschwindigkeit vor der Kurve an. In der Kurve nicht stark bremsen."),K("🔙","Schulterblick","Vor Spurwechsel und Abbiegen über die Schulter schauen. Der Spiegel zeigt nicht alles (toter Winkel).")],
+ p:[P("Wohin schaust du in der Kurve?",["Zum Kurvenausgang","Aufs Vorderrad","Auf den Tacho"],"Der Blick bestimmt die Linie."),P("Wann machst du den Schulterblick?",["Vor dem Spurwechsel","Nur beim Parken","Nie, der Spiegel reicht"],"Der Spiegel hat einen toten Winkel.")]},
+{i:"⛑️",n:"Ausrüstung",cards:[K("⛑️","Helm ist Pflicht","Fahrer und Beifahrer tragen einen Schutzhelm."),K("🧤","Gute Kleidung","Handschuhe, Jacke mit Protektoren und feste Schuhe."),K("🎒","Beifahrer und Gepäck","Dann passt du Reifendruck und Federung laut Betriebsanleitung an.")],
+ p:[P("Wer muss einen Schutzhelm tragen?",["Fahrer und Beifahrer","Nur der Fahrer","Niemand bei kurzen Strecken"],"Beide müssen einen Helm tragen.")]}],
+qs:[X("Wie bremsen Sie ein Motorrad richtig?",["Vorder- und Hinterradbremse gleichzeitig","Nur die Hinterradbremse","Die Vorderradbremse bringt den größten Teil der Bremswirkung"],[0,2],4,"Beide Bremsen nutzen, vorne mehr Bremskraft."),
+X("Wie verhalten Sie sich vor und in einer Kurve?",["Vor der Kurve abbremsen","In der Kurve stark bremsen","Blick zum Kurvenausgang richten"],[0,2],4,"Geschwindigkeit vor der Kurve anpassen, in der Kurve nicht stark bremsen."),
+X("Wann ist der Schulterblick besonders wichtig?",["Vor einem Fahrstreifenwechsel","Vor dem Abbiegen","Nur beim Parken"],[0,1],3,"Der Schulterblick zeigt den toten Winkel."),
+X("Wer muss beim Motorradfahren einen Schutzhelm tragen?",["Nur der Fahrer","Fahrer und Beifahrer","Nur Anfänger"],[1],3,"Fahrer und Beifahrer müssen einen Schutzhelm tragen."),
+X("Was beachten Sie, wenn Sie mit Beifahrer und Gepäck fahren?",["Reifendruck laut Betriebsanleitung anpassen","Federung anpassen","Alles egal, nichts ändert sich"],[0,1],3,"Zusatzgewicht verändert das Fahrverhalten.")]}];
 const LV=[[0,"Roller-Neuling"],[50,"Mofa-Held"],[150,"Kurvenkünstler"],[300,"Straßenprofi"],[500,"A1-Meister"]];
-let S={xp:0,streak:0,last:"",done:{}},Q=null;
+let S={xp:0,streak:0,last:"",l:{},e:{}},Q=null,L=null;
 try{Object.assign(S,JSON.parse(localStorage.getItem("a1")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("a1",JSON.stringify(S))}catch(e){}};
 const $=h=>document.getElementById("app").innerHTML=h;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function lvl(){let i=0;LV.forEach((l,k)=>{if(S.xp>=l[0])i=k});return i}
-function day(){return new Date().toISOString().slice(0,10)}
-function streak(){const t=day();if(S.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t}
+function streak(){const t=new Date().toISOString().slice(0,10);if(S.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t}
+const lk=(s,j)=>s.id+j;
+const bar=(x,y)=>`<div class="top"><button class="x" onclick="if(confirm('Abbrechen?'))home()">✕</button><div class="prog"><i style="width:${Math.min(100,x/y*100)}%"></i></div></div>`;
+function nd(n,ic,t,sub,d,ok,fn){return `<div class="node ${n%2?"r":"l"}"><button class="nb ${ok?"":"lock"} ${d?"done":""}" onclick="${fn}"><div class="ic">${ok||d?ic:"🔒"}</div><div><b>${t}</b><span>${sub}</span></div></button></div>`}
 function home(){const i=lvl(),nx=LV[i+1],p=nx?(S.xp-LV[i][0])/(nx[0]-LV[i][0])*100:100;
-let h=`<header><h1>A1 Lernen</h1><div class="sub">Motorrad-Theorie, Klasse A1 (Deutschland)</div><div class="stats"><div class="stat">🔥 ${S.streak}<small>Tage in Folge</small></div><div class="stat">⭐ ${S.xp}<small>XP</small></div><div class="stat">${LV[i][1]}<small>${nx?"Nächstes Level: "+nx[0]+" XP":"Höchstes Level"}</small></div></div><div class="bar"><i style="width:${p}%"></i></div></header><div class="road">`;
-CH.forEach((c,k)=>{const lock=k>0&&!S.done[CH[k-1].id],st=S.done[c.id]||0;
-h+=`<div class="node ${k%2?"r":"l"}"><button class="nb ${lock?"lock":""} ${st?"done":""}" onclick="${lock?"":`intro(${k})`}"><div class="ic">${lock?"🔒":c.ic}</div><div><b>${c.n}</b><span>${st?"★".repeat(st)+"☆".repeat(3-st):c.d}</span></div></button></div>`});
-h+=`</div><div class="pad"><button class="btn gelb" onclick="exam()">Prüfungssimulation starten</button><p class="hint ctr" style="margin-top:12px">Etappe 1: ${ALL.length} Fragen in 4 Themen. Weitere Themen folgen.</p></div>`;$(h)}
-function intro(k){const c=CH[k];$(`<div class="top"><button class="x" onclick="home()">✕</button></div><div class="pad"><div class="big">${c.ic}</div><h1 class="ctr" style="color:var(--blau)">${c.n}</h1><div class="card"><b>Das musst du wissen</b><ul class="learn">${c.learn.map(l=>"<li>"+l+"</li>").join("")}</ul></div><button class="btn gruen" onclick="start(${k})">Los geht's</button></div>`)}
-function start(k){Q={k,list:shuf(CH[k].qs),i:0,hearts:3,right:0,exam:false};ask()}
-function exam(){Q={list:shuf(ALL).slice(0,30),i:0,hearts:99,right:0,exam:true,err:0,five:0,wrong:[]};ask()}
-function ask(){const q=Q.list[Q.i];Q.sel=new Set;Q.chk=false;Q.ord=shuf(q.a.map((_,i)=>i));draw()}
-function draw(){const q=Q.list[Q.i],n=Q.list.length;
-let h=`<div class="top"><button class="x" onclick="if(confirm('Wirklich abbrechen?'))home()">✕</button><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>${Q.exam?"":`<span class="hearts">${"❤️".repeat(Q.hearts)}</span>`}</div><div class="pad">${q.s?SG[q.s]:""}<div class="q">${q.t}</div><div class="hint">Es können mehrere Antworten richtig sein.</div>`;
-Q.ord.forEach(i=>{let cl="opt";const on=Q.sel.has(i),ok=q.c.includes(i);if(Q.chk){if(ok)cl+=" ok";else if(on)cl+=" bad"}else if(on)cl+=" on";
-h+=`<button class="${cl}" onclick="tog(${i})"><span class="bx">${Q.chk?(ok?"✓":on?"✕":""):on?"✓":""}</span>${q.a[i]}</button>`});
-if(Q.chk&&!Q.exam)h+=`<div class="fb ${Q.good?"ok":"bad"}"><b>${Q.good?"Richtig! +10 XP":"Leider falsch."}</b><br>${q.e}</div>`;
-h+=Q.chk?`<button class="btn ${Q.good||Q.exam?"gruen":"rot"}" onclick="next()">Weiter</button>`:`<button class="btn" ${Q.sel.size?"":"disabled"} onclick="check()">Prüfen</button>`;$(h+"</div>")}
-function tog(i){if(Q.chk)return;Q.sel.has(i)?Q.sel.delete(i):Q.sel.add(i);draw()}
-function check(){const q=Q.list[Q.i];Q.chk=true;Q.good=q.c.length===Q.sel.size&&q.c.every(i=>Q.sel.has(i));
-if(Q.good){Q.right++;if(!Q.exam){S.xp+=10;save()}}else{if(Q.exam){Q.err+=q.w;if(q.w==5)Q.five++;Q.wrong.push(q)}else Q.hearts--}
-if(Q.exam){next();return}draw()}
-function next(){if(!Q.exam&&Q.hearts<=0){return fail()}Q.i++;if(Q.i>=Q.list.length)return Q.exam?examEnd():win();ask()}
-function fail(){$(`<div class="pad ctr"><div class="big">💔</div><h1>Keine Herzen mehr</h1><p>Lies das Thema noch einmal und versuche es erneut.</p><button class="btn" onclick="intro(${Q.k})">Thema ansehen</button><br><button class="btn gelb" onclick="start(${Q.k})">Nochmal versuchen</button></div>`)}
-function win(){const st=Q.hearts>=3?3:Q.hearts==2?2:1,c=CH[Q.k];S.done[c.id]=Math.max(S.done[c.id]||0,st);S.xp+=20;streak();save();
-$(`<div class="pad ctr"><div class="big">🏁</div><h1>Thema geschafft!</h1><div style="font-size:40px">${"⭐".repeat(st)}</div><p>${Q.right} von ${Q.list.length} richtig. +20 XP Bonus</p><button class="btn gruen" onclick="home()">Weiter zur Strecke</button></div>`)}
-function examEnd(){const ok=Q.err<=10&&Q.five<2;streak();save();
-$(`<div class="pad ctr"><div class="big">${ok?"🏆":"📘"}</div><h1>${ok?"Bestanden!":"Nicht bestanden"}</h1><p>${Q.err} Fehlerpunkte (erlaubt: höchstens 10, nicht zwei 5-Punkte-Fragen falsch). ${Q.right} von ${Q.list.length} richtig.</p></div><div class="pad" style="padding-top:0">${Q.wrong.map(q=>`<div class="card"><span class="pill">${q.w} Punkte</span><p><b>${q.t}</b></p><p>Richtig: ${q.c.map(i=>q.a[i]).join("; ")}</p><p class="hint">${q.e}</p></div>`).join("")}<button class="btn gelb" onclick="home()">Zurück zur Strecke</button></div>`)}
+let h=`<header><h1>A1 Lernen</h1><div class="sub">Motorrad-Theorie, Klasse A1 (Deutschland)</div><div class="stats"><div class="stat">🔥 ${S.streak}<small>Tage in Folge</small></div><div class="stat">⭐ ${S.xp}<small>XP</small></div><div class="stat">${LV[i][1]}<small>${nx?"Nächstes Level: "+nx[0]+" XP":"Höchstes Level"}</small></div></div><div class="bar"><i style="width:${p}%"></i></div></header><div class="pad" style="padding-bottom:0">${mas("hi",S.streak>1?`Weiter so! Schon ${S.streak} Tage in Folge 🔥`:"Hi, ich bin Rubi! Ich helfe dir, den A1 zu schaffen.")}</div><div class="road">`,n=0;
+SEK.forEach((s,k)=>{const open=k===0||S.e[SEK[k-1].id];
+h+=`<div class="sec ${open?"":"off"}">Abschnitt ${k+1}: ${s.n}</div>`;
+s.L.forEach((l,j)=>{const d=S.l[lk(s,j)],ok=open&&(j===0||S.l[lk(s,j-1)]);h+=nd(n++,l.i,l.n,d?"Geschafft":"Lektion "+(j+1),d,ok,ok?`lesson(${k},${j})`:"")});
+const all=s.L.every((l,j)=>S.l[lk(s,j)]),d=S.e[s.id],ok=open&&all;h+=nd(n++,"🎓","Mini-Prüfung",d?"Bestanden":"Teste dein Wissen",d,ok,ok?`mini(${k})`:"")});
+h+=`</div><div class="pad">${SEK.some(s=>S.e[s.id])?`<button class="btn gelb" onclick="sim()">Prüfungssimulation</button>`:""}<p class="hint ctr" style="margin-top:12px">Weitere Abschnitte folgen.</p></div>`;$(h)}
+function lesson(k,j){const l=SEK[k].L[j];L={k,j,c:0,l,x:[...l.p,...(EX[lk(SEK[k],j)]||[])]};card()}
+function card(){const l=L.l,c=l.cards[L.c],n=l.cards.length;
+$(bar(L.c,n+L.x.length)+`<div class="pad"><div class="card ctr">${c.s?SG[c.s]:`<div class="big" style="margin:0 0 8px">${c.i}</div>`}<h2 style="margin:6px 0 0">${c.h}</h2></div>${mas("hi",c.t)}<button class="btn gruen" onclick="L.c++;L.c<${n}?card():prac()">${L.c<n-1?"Weiter":"Jetzt üben"}</button></div>`)}
+function mas(m,t){const st='stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"';
+const ey=m==="yay"?`<path d="M31 50Q36 43 41 50M59 50Q64 43 69 50" ${st}/>`:'<circle cx="36" cy="49" r="4.5" fill="#222"/><circle cx="64" cy="49" r="4.5" fill="#222"/>';
+const mo=m==="yay"?'<path d="M41 69Q50 84 59 69Z" fill="#7a1f12"/>':m==="oops"?`<path d="M43 76Q50 69 57 76" ${st}/>`:`<path d="M42 70Q50 77 58 70" ${st}/>`;
+const br=m==="oops"?'<path d="M29 39L41 44M71 39L59 44" stroke="#5a1d0b" stroke-width="3" stroke-linecap="round"/>':"";
+return `<div class="mas ${m}"><svg viewBox="0 0 100 90"><circle cx="20" cy="24" r="15" fill="#C14A18"/><circle cx="80" cy="24" r="15" fill="#C14A18"/><circle cx="20" cy="22" r="7" fill="#fff"/><circle cx="80" cy="22" r="7" fill="#fff"/><ellipse cx="50" cy="52" rx="40" ry="34" fill="#E06A2C"/><ellipse cx="25" cy="64" rx="17" ry="13" fill="#fff"/><ellipse cx="75" cy="64" rx="17" ry="13" fill="#fff"/><ellipse cx="50" cy="66" rx="15" ry="11" fill="#fff"/><path d="M34 54Q30 62 33 70M66 54Q70 62 67 70" stroke="#A9390F" stroke-width="3" fill="none" stroke-linecap="round"/>${ey}${br}<ellipse cx="50" cy="60" rx="6" ry="4" fill="#222"/>${mo}</svg><div class="bub">${t}</div></div>`}
+/* Übungstypen: P = Einzelauswahl (siehe SEK), W = Stimmt/Stimmt nicht, Z = Zuordnen, B = Schild antippen */
+const W=(t,w,e)=>({type:"w",t,w,e}),Z=(t,pairs,e)=>({type:"z",t,pairs,e}),B=(t,imgs,c,e)=>({type:"b",t,imgs,c,e});
+const EX={
+g0:[W("Ein Motorrad der Klasse A1 darf höchstens 11 kW Leistung haben.",true,"Genau, höchstens 11 kW."),Z("Was gehört zusammen?",[["Hubraum","bis 125 cm³"],["Leistung","bis 11 kW"],["Leistung pro kg","0,1 kW/kg"]],"Merke: 125, 11, 0,1.")],
+g1:[W("Kaffee und eine kalte Dusche bauen Alkohol schneller ab.",false,"Nur Zeit hilft."),Z("Was gehört zusammen?",[["Alkohol baut ab durch","Zeit"],["Medikamente prüfst du im","Beipackzettel"],["Fahranfänger","0,0 Promille"]],"")],
+v0:[W("Ohne Schilder und Ampeln gilt an Kreuzungen rechts vor links.",true,"Richtig.")],
+v1:[W("Bei 100 km/h reichen 20 m Abstand.",false,"Mindestens 50 m, also der halbe Tacho."),Z("Rechne mit 50 km/h. Was gehört zusammen?",[["Reaktionsweg","15 m"],["Bremsweg","25 m"],["Anhalteweg","40 m"]],"15 + 25 = 40.")],
+v2:[W("Motorräder fahren auch am Tag mit Abblendlicht.",true,"Ja, immer.")],
+z0:[B("Tippe auf das Schild: Vorfahrt gewähren",["205","206","306"],"205","Spitze nach unten."),B("Tippe auf das Schild: Vorfahrtstraße",["306","205","267"],"306","Die gelbe Raute.")],
+z1:[B("Tippe auf das Schild: Verbot der Einfahrt",["267","283","274"],"267","Weißer Balken im roten Kreis."),B("Tippe auf das Schild: Absolutes Halteverbot",["274","283","267"],"283","Blau mit rotem Kreuz.")],
+z2:[W("Gefahrzeichen sind Dreiecke mit der Spitze nach unten.",false,"Nach oben. Nach unten heißt Vorfahrt gewähren."),B("Tippe auf das Schild: Allgemeine Gefahrstelle",["205","101","206"],"101","Dreieck mit Spitze nach oben.")],
+m0:[W("Du bremst am besten nur mit der Hinterradbremse.",false,"Beide Bremsen, vorne mehr."),Z("Was gehört zusammen?",[["Vorderradbremse","größte Bremswirkung"],["Beide Bremsen","gleichzeitig benutzen"],["Bremsdruck","gleichmäßig aufbauen"]],"")],
+m1:[W("Vor der Kurve solltest du die Geschwindigkeit anpassen.",true,"Genau."),Z("Was gehört zusammen?",[["Blick","zum Kurvenausgang"],["Geschwindigkeit","vor der Kurve anpassen"],["Toter Winkel","Schulterblick"]],"")],
+m2:[W("Ein Beifahrer muss keinen Helm tragen.",false,"Fahrer und Beifahrer tragen Helm."),Z("Was gehört zusammen?",[["Kopf","Schutzhelm"],["Hände","Handschuhe"],["Rücken","Jacke mit Protektoren"]],"")]};
+const OK=["Super!","Genau!","Stark!","Richtig!"],NO=["Fast!","Nicht ganz.","Kein Problem!"],rnd=a=>a[Math.random()*a.length|0];
+function prac(){L.q=shuf(L.x);L.i=0;pq()}
+function pq(){const q=L.q[L.i];L.res=null;L.pick=-1;L.mt=0;L.zl=-1;L.zb=-1;L.zd={};L.o=q.type==="b"?shuf(q.imgs):shuf((q.a||[]).map((_,i)=>i));L.zr=q.pairs?shuf(q.pairs.map((_,i)=>i)):[];pd()}
+function pd(){const q=L.q[L.i],r=L.res;
+let h=bar(L.l.cards.length+L.i,L.l.cards.length+L.x.length)+`<div class="pad">${mas(r===null?"hi":r?"yay":"oops",q.t)}${q.s?SG[q.s]:""}`;
+if(q.type==="w")h+=`<div class="two">`+[true,false].map(v=>{let c="opt tf";if(r!==null){if(v===q.w)c+=" ok";else if(v===L.pick)c+=" bad"}return `<button class="${c}" onclick="pk(${v})">${v?"✅ Stimmt":"❌ Stimmt nicht"}</button>`}).join("")+`</div>`;
+else if(q.type==="b")h+=`<div class="grid">`+L.o.map(c=>{let k="tile";if(r!==null){if(c===q.c)k+=" ok";else if(c===L.pick)k+=" bad"}return `<button class="${k}" onclick="pk('${c}')">${SG[c]}</button>`}).join("")+`</div>`;
+else if(q.type==="z")h+=`<div class="two" style="align-items:flex-start"><div>`+q.pairs.map((p,i)=>`<button class="opt ${L.zd[i]?"ok":L.zl===i?"on":""}" onclick="zl(${i})">${p[0]}</button>`).join("")+`</div><div>`+L.zr.map(i=>`<button class="opt ${L.zd[i]?"ok":""} ${L.zb===i?"bad":""}" onclick="zr(${i})">${q.pairs[i][1]}</button>`).join("")+`</div></div>`;
+else L.o.forEach(i=>{let c="opt";if(r!==null){if(i===0)c+=" ok";else if(i===L.pick)c+=" bad"}h+=`<button class="${c}" onclick="pk(${i})">${q.a[i]}</button>`});
+if(r!==null)h+=`<div class="fb ${r?"ok":"bad"}"><b>${rnd(r?OK:NO)}</b> ${q.e||""}</div><button class="btn ${r?"gruen":""}" onclick="pn()">Weiter</button>`;$(h+"</div>")}
+function pk(v){if(L.res!==null)return;const q=L.q[L.i];L.pick=v;L.res=q.type==="w"?v===q.w:q.type==="b"?v===q.c:v===0;if(!L.res&&!q.re)L.q.push({...q,re:1});pd()}
+function zl(i){if(L.res!==null||L.zd[i])return;L.zl=i;L.zb=-1;pd()}
+function zr(i){const q=L.q[L.i];if(L.res!==null||L.zd[i]||L.zl<0)return;if(i===L.zl){L.zd[i]=1;L.zl=-1;L.zb=-1;if(Object.keys(L.zd).length===q.pairs.length)L.res=L.mt===0}else{L.mt++;L.zb=i;L.zl=-1}pd()}
+function pn(){L.i++;L.i>=L.q.length?ldone():pq()}
+function ldone(){S.l[lk(SEK[L.k],L.j)]=1;S.xp+=15;streak();save();$(`<div class="pad ctr">${mas("yay","Lektion geschafft! +15 XP")}<button class="btn gruen" onclick="home()">Weiter</button></div>`)}
+function mini(k){const s=SEK[k],t=s.qs.reduce((a,q)=>a+q.w,0);run(shuf(s.qs),Math.floor(t/3),s.id,k)}
+function sim(){run(shuf(SEK.filter(s=>S.e[s.id]).flatMap(s=>s.qs)).slice(0,30),10,"",0)}
+function run(list,max,sid,k){Q={list,i:0,err:0,five:0,right:0,wrong:[],max,sid,k};ask()}
+function ask(){const q=Q.list[Q.i];Q.sel=new Set;Q.ord=shuf(q.a.map((_,i)=>i));draw()}
+function draw(){const q=Q.list[Q.i];let h=bar(Q.i,Q.list.length)+`<div class="pad">${q.s?SG[q.s]:""}<div class="q">${q.t}</div><div class="hint">Es können mehrere Antworten richtig sein.</div>`;
+Q.ord.forEach(i=>{const on=Q.sel.has(i);h+=`<button class="opt ${on?"on":""}" onclick="tog(${i})"><span class="bx">${on?"✓":""}</span>${q.a[i]}</button>`});
+$(h+`<button class="btn" ${Q.sel.size?"":"disabled"} onclick="check()">Prüfen</button></div>`)}
+function tog(i){Q.sel.has(i)?Q.sel.delete(i):Q.sel.add(i);draw()}
+function check(){const q=Q.list[Q.i];if(q.c.length===Q.sel.size&&q.c.every(i=>Q.sel.has(i)))Q.right++;else{Q.err+=q.w;if(q.w==5)Q.five++;Q.wrong.push(q)}
+Q.i++;Q.i>=Q.list.length?end():ask()}
+function end(){const ok=Q.err<=Q.max&&(Q.sid||Q.five<2);if(ok&&Q.sid){S.e[Q.sid]=1;S.xp+=30}streak();save();
+$(`<div class="pad ctr">${mas(ok?"yay":"oops",ok?"Bestanden! Ich bin stolz auf dich!":"Das war knapp. Schau dir die Fehler an, dann klappt es!")}<h1>${ok?"Bestanden!":"Fast geschafft"}</h1><p>${Q.right} von ${Q.list.length} richtig, ${Q.err} Fehlerpunkte. ${Q.sid?`Erlaubt sind hier höchstens ${Q.max}.`:"Erlaubt sind höchstens 10, und nicht zwei 5-Punkte-Fragen falsch."}${ok&&Q.sid?" +30 XP":""}</p></div><div class="pad" style="padding-top:0">${Q.wrong.length?`<p class="hint">Das solltest du dir nochmal ansehen:</p>`:""}${Q.wrong.map(q=>`<div class="card"><span class="pill">${q.w} Punkte</span>${q.s?SG[q.s]:""}<p><b>${q.t}</b></p><p>Richtig: ${q.c.map(i=>q.a[i]).join("; ")}</p><p class="hint">${q.e}</p></div>`).join("")}<button class="btn ${ok?"gruen":"gelb"}" onclick="${ok?"home()":Q.sid?`mini(${Q.k})`:"sim()"}">${ok?"Weiter":"Nochmal versuchen"}</button>${ok?"":`<br><button class="btn" onclick="home()">Zurück zur Strecke</button>`}</div>`)}
 home();
 </script></body></html>
